@@ -1,0 +1,18 @@
+[
+  {
+    "doi": "10.17487/RFC2104",
+    "citation": "H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, 1997.",
+    "catalogId": "CL20103",
+    "checkedUtc": "2026-12-21",
+    "label": "HMAC construction reference",
+    "note": "The keyed-hash authentication construction for the separate control context."
+  },
+  {
+    "label": "TLS 1.3 application context",
+    "citation": "E. Rescorla. The Transport Layer Security (TLS) Protocol Version 1.3. RFC 9846, RFC Editor, 2026.",
+    "doi": "10.17487/RFC9846",
+    "catalogId": "CL31224",
+    "checkedUtc": "2026-12-21",
+    "note": "The protocol specification for the separately discussed TLS application context."
+  }
+]
