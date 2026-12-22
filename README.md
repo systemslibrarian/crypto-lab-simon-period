@@ -8,6 +8,8 @@ It is also, since 2010, a working attack on symmetric cryptography. **Kuwakado a
 
 This demo runs the algorithm as a **full amplitude-level statevector simulation**, accurate to floating-point precision: a real `H⊗ⁿ`, a real unitary XOR oracle, and 2^(n+m) *real* amplitudes in one `Float64Array` — no imaginary part, because no gate in Simon's circuit has one. It could have sampled from the algorithm's known output distribution in one line, and that would have been a lie for most Even-Mansour keys, which collide by accident on top of the period; only an amplitude-level simulation reproduces the skew that causes. Whether a *particular* key does is a fact about that key, so the page computes and prints it per instance rather than asserting it (a complete census over the fixed public permutation finds 2 of the 15 possible k₁ at n = 4 make f exactly 2-to-1). Two of the four targets are real constructions with real consequences: the recovered Even-Mansour key is used to predict a fresh ciphertext, and the recovered CBC-MAC period is used to forge a tag on a message that was never queried, both checked against the real construction.
 
+A **Challenge** at the end of the page lets students write the classical half of the attack themselves in Python: their program asks the simulator for measurements, solves the GF(2) equations for the period of the lab's Even-Mansour function, and then uses the period of the toy CBC-MAC to forge a tag. The page measures how often the program wins over fresh games.
+
 **This is not production cryptography.** A 4-to-6-bit block cipher is broken by definition — the whole codebook is on screen. The point is that the quantum cost grows like `n` while the classical cost grows like `2^(n/2)`, and that gap is real at every size.
 
 The security model on display is the **Q2 model**: the attacker may query the *keyed* primitive in superposition. That is a strong assumption — no deployed system offers it — and the demo says so in-page rather than burying it.
@@ -21,6 +23,7 @@ The security model on display is the **Q2 model**: the attacker may query the *k
 5. **Count the queries** — a measured race. The classical attacker runs a real birthday collision search against the same table the circuit queries; the quantum side runs complete Simon rounds. Forty trials per width, both counting oracle queries the same way. Nothing here is a plotted curve.
 6. **Grover, Simon, Shor** — what each one needs, what it gives, what victim it has, and what you do about it, including the access assumption that makes Simon the hardest of the three to actually mount.
 7. **What this actually breaks** — Even-Mansour and CBC-MAC (live above), plus 3-round Feistel and quantum slide attacks (described and cited, not implemented), and an honest note that the countermeasure is removing algebraic self-similarity, not lengthening keys.
+8. **Challenge** — write the attack yourself in Python, in the page: recover the Even-Mansour period from simulated measurements, then forge a CBC-MAC tag with a period, and measure your success rate over 10 to 20 fresh games. See [Challenge](#challenge-find-the-period-and-forge-a-tag-in-python) below.
 
 ## When to Use It
 
@@ -35,6 +38,50 @@ The security model on display is the **Q2 model**: the attacker may query the *k
 **[systemslibrarian.github.io/crypto-lab-simon-period](https://systemslibrarian.github.io/crypto-lab-simon-period/)**
 
 It opens on Even-Mansour with a fresh key. Press *Run to a verdict* and watch seven or so queries turn into a full key recovery and a correctly predicted ciphertext block. From there: click any cell in the interference grid to see the two amplitudes that cancelled it, switch to CBC-MAC and forge a tag, switch to the control target and watch the algorithm correctly report that there is nothing to find, or run the query race and get numbers produced by 240 complete attacks rather than by a formula.
+
+## Challenge: Find the Period and Forge a Tag in Python
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-simon-period/#challenge) lets
+students write and run Python in the page. It has two exercises at advanced level. The quantum part
+is the lab's own statevector simulation: one call to `oracle.measure()` is one complete round of the
+circuit on the target's function, and the program receives only the measured number `y`. Every
+measurement satisfies `y · s = 0` over GF(2), so the program's job is the linear algebra.
+
+| Exercise | What the program receives | What it must return |
+| --- | --- | --- |
+| Find the period | measurements of `f(x) = E(x) ⊕ P(x)` for a new 6-bit Even-Mansour key in every game | the period `k₁` as one whole number (`int`) |
+| Forge a CBC-MAC tag | measurements of `f(b, m) = MAC(α_b ‖ m)` for a new 5-bit CBC-MAC key, and one real tag | a message it never asked about, and that message's tag: `return message, tag` |
+
+A game allows 32 measurements, 8 free calls to `oracle.info()` and, in the forgery game, 1 tag
+query. The first exercise is won when the returned number is a period of `f`, checked with the
+lab's own `verifyPeriod` on all 64 inputs. The second is won when the message is new (it is not the
+message sent to `oracle.tag()`) and the lab's CBC-MAC gives it exactly the returned tag. A message is
+`bytes([first block, second block])` with first block `α₀ = 0` or `α₁ = 1`, and a tag is one byte from
+0 to 31. An exception, a wrong return type, one call too many or a timeout stops the run as an error
+and is never counted as a win.
+
+Predicted results, derived from the construction rather than measured: the two worked solutions win
+every game and need about 7 measurements per game. Because the measurements span exactly the
+space orthogonal to the period, 32 measurements fail to pin it down with probability below 2 in a
+million for every Even-Mansour key (the largest share of one hyperplane is 19/32). The starters win
+none, and so do the two controls: the period program with the free bit left at 0, and the forgery
+that forgets `Δ`. A guess wins about 1 game in 63 (period). In the forgery a guessed `Δ` wins 1 game in 31,
+but the best guess of a tag wins 1 game in 16: for the message `α ‖ m` the tag `α ⊕ m` is right twice as
+often as 1 in 32, because `E(E(α) ⊕ m) = α ⊕ m` whenever `E(α) = α ⊕ m`. The best program without the
+period wins about 1 game in 15. At 6 bits a classical search for a pair `x`, `x ⊕ s` with the same
+output needs about 10 queries, so the gap is small here; the game offers no classical oracle for `f`,
+and only one tag query. On the lab's control
+target, which has no period, the worked program still names a vector after 5 equations, and `f`
+refuses it.
+
+The rules of the game are in `src/challenge/simon-period.ts`; it uses `makeEvenMansourTarget`,
+`makeCbcMacTarget`, `simonRound` and `verifyPeriod` from the lab itself. Python runs in the browser
+with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `simon-period-python-kit.zip`, which plays the same games on your
+own computer. It needs Python 3.10 or newer and nothing else. It has its own Python version of the
+toy permutation, the two targets and an exact Simon measurement. Its source is in
+[`python/`](python/), with its own [README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -79,7 +126,27 @@ The same spec gates the counters, the failure paths and the page's state discipl
 
 ## Build & Verify
 
-**79 unit tests** (Vitest, colocated in `src/`), including these known-answer tests:
+```bash
+npm test                          # unit tests and the Python kit tests
+npm run build                     # reading check, type check and production build
+npm run test:e2e                  # browser and accessibility tests on that build
+npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
+```
+
+- **89 unit tests** (Vitest, colocated in `src/`), 9 of them for the Challenge.
+- **12 tests for the Python kit**, which has its own separate Python version of the game.
+- **39 browser tests**: the claims spec, the accessibility gate (which now also scans a finished and a
+  stopped Challenge) and 15 Challenge tests that run real Python in the page.
+- **52 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one changes
+  the production build and makes a named test fail. The measured hashes are in
+  `mutation-evidence-challenge.json`.
+
+`python/fixtures/simon-period.json` holds the public permutations, an Even-Mansour and a CBC-MAC
+function with fixed keys, and their exact measurement distributions. The page and the kit must both
+reproduce them. They were computed with the OpenSSL command line and Python integers, not with this
+lab's code.
+
+The unit suite includes these known-answer tests:
 
 | KAT | Source | File |
 | --- | --- | --- |

@@ -1,0 +1,322 @@
+{
+  "recordedAt": "2026-12-22T19:42:31.602Z",
+  "testFile": "src/challenge/simon-period.test.ts",
+  "sourceSha256": "320ee7f6af5bcd5a11a4b3d4ab17155d37b76d6a8c803c392fa750a2f7e5dd77",
+  "baselineArtifactSha256": "449b8096be58fdbca944804e86eab5730668a94f4d5ad16faa1b5cf66403b1cf",
+  "restoredArtifactSha256": "449b8096be58fdbca944804e86eab5730668a94f4d5ad16faa1b5cf66403b1cf",
+  "mutations": [
+    {
+      "name": "zero counts as a period",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "1119e4f0f057cc62177a3ee6b73c1f0f2eb5d63fe8a0673b50fd4fd859c7f8d8",
+      "failedTest": "judges a period by the lab’s full-domain check only"
+    },
+    {
+      "name": "an answer that fits half of the inputs wins",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "29b0dbedf267ea4c44dcc1004f97979ea61c0a8051ff4b9e2ac513b760b4430d",
+      "failedTest": "judges a period by the lab’s full-domain check only"
+    },
+    {
+      "name": "the asked message counts as new",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "58a077a7dd08a0bea5ab8a2b08ab4f2b1f43b840f087d452da4cac356e8b071e",
+      "failedTest": "needs a new message and a tag that verifies, each on its own"
+    },
+    {
+      "name": "any tag verifies",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "94a36f3dcb713c584e3eb3e8c4a98653a3103cd9a8ce49cb915242ef70b25aed",
+      "failedTest": "needs a new message and a tag that verifies, each on its own"
+    },
+    {
+      "name": "a new message is dropped from the win",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "257a08c5249d9c95cacc14079d75947349ebe2d5b7a10e508fc9204702fcd39a",
+      "failedTest": "needs a new message and a tag that verifies, each on its own"
+    },
+    {
+      "name": "a verifying tag is dropped from the win",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "d1c4341ac3123a7886ea58e5aa4a68f6c98032709a05cf76ce69d86fcdff4dce",
+      "failedTest": "needs a new message and a tag that verifies, each on its own"
+    },
+    {
+      "name": "the tag is read from the other half of the table",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "484d773a6a0f61d5782f932ee40cb4960080195b5cf63f2321bef585bcee5e2d",
+      "failedTest": "needs a new message and a tag that verifies, each on its own"
+    },
+    {
+      "name": "the first block is ignored",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "6d51345dcfc0bf24d95dd371bb39f8ccb27412824235a04150f486a91548aa69",
+      "failedTest": "needs a new message and a tag that verifies, each on its own"
+    },
+    {
+      "name": "α₁ is read as α₀",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "84766cc3dc8404e42ce1c306068ec2172e039c646f4719928a495b7c6efbce74",
+      "failedTest": "needs a new message and a tag that verifies, each on its own"
+    },
+    {
+      "name": "a 33rd measurement is allowed",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "6160d81e8c0a3879d234a5eb154889d149e604552e1234aa1c8ae750d1f78a31",
+      "failedTest": "stops the game on a wrong argument, a wrong answer or one call too many"
+    },
+    {
+      "name": "more measurements than the page says",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "6c2f6cbf340017132ca517782995aaa9e7a0071290f5ddf4c571f5c3ee3acb69",
+      "failedTest": "pins the width, the limits and what info() discloses"
+    },
+    {
+      "name": "a second tag query is allowed",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "d34a09e6ad18ae008b3746697eb2ab02e9d720d6dab7e936394cee4709353527",
+      "failedTest": "stops the game on a wrong argument, a wrong answer or one call too many"
+    },
+    {
+      "name": "more tag queries than the page says",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "a1bb5065d0dec2194dc35925c04045002a73105910a9021943c251ea6b50a566",
+      "failedTest": "pins the width, the limits and what info() discloses"
+    },
+    {
+      "name": "the shared budget refuses the 34th call before the game’s own limit",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "615750eac66ba3d59162ae6e325385ca288e0ecefb338653d8146e8371101e6a",
+      "failedTest": "stops the game on a wrong argument, a wrong answer or one call too many"
+    },
+    {
+      "name": "a ninth info() call is allowed",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "ffe816d3534b781049a9febba85926205dc9efce18787de357b043ada1089041",
+      "failedTest": "stops the game on a wrong argument, a wrong answer or one call too many"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "3ead2c18200fe40de7bbe77b6d0e71cded54b31c8e614c80c386aaafd3ab534f",
+      "failedTest": "pins the width, the limits and what info() discloses"
+    },
+    {
+      "name": "a narrower target",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "0c3251e2d01a4b2efa9ab64a63c10e1f4f61587f183e859f557940a696a8ea96",
+      "failedTest": "pins the width, the limits and what info() discloses"
+    },
+    {
+      "name": "the classical comparison uses the birthday scale instead of the expected count",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "44fcacf08d7b950128161b7ead8609aa600f06cff18c6a99d03cd6ca342f86dd",
+      "failedTest": "pins the width, the limits and what info() discloses"
+    },
+    {
+      "name": "info() reveals a value that is not public",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "d2c0810e15e54c89821ebef99e7e39e6ffca3dfe67125f7f0f0da6e047523a2d",
+      "failedTest": "pins the width, the limits and what info() discloses"
+    },
+    {
+      "name": "info() names the wrong second first block",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "bb6dfbaecbe429fbf44d3bbc41b3266b7f6d37f36accf2859a8ce6a0877bcc01",
+      "failedTest": "pins the width, the limits and what info() discloses"
+    },
+    {
+      "name": "the period game also offers tag()",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "e3c27a805b0ea379938e50b9e2759c351490169c3e83ac980e0fbefe40f025c9",
+      "failedTest": "pins the width, the limits and what info() discloses"
+    },
+    {
+      "name": "measure() accepts an argument",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "8889838dac16c395db2ae4e1d00f350471a3e6fbe0fa2421909ab7f382d9fafb",
+      "failedTest": "stops the game on a wrong argument, a wrong answer or one call too many"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "22218cec925a6d749ccd7b05b6ea178a30030657bb29eb03a4b5497e0a6349f8",
+      "failedTest": "stops the game on a wrong argument, a wrong answer or one call too many"
+    },
+    {
+      "name": "None counts as no argument",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "933e4ae2fee8cee421c9250dec5863dea51796b5e31e3af3c21dcc9d309c0390",
+      "failedTest": "stops the game on a wrong argument, a wrong answer or one call too many"
+    },
+    {
+      "name": "a list with one value counts as no argument",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "09e85a63a329d2495e38f22ae78fcbfe225b5e9c0c2eb6c86f65fcee41bba20a",
+      "failedTest": "stops the game on a wrong argument, a wrong answer or one call too many"
+    },
+    {
+      "name": "True is read as the period 1",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "94d71a005a7dd11211dcfb5df5b3079e8c35985b4a20713e3d55999e96aa6d8c",
+      "failedTest": "stops the game on a wrong argument, a wrong answer or one call too many"
+    },
+    {
+      "name": "a period of 64 is accepted",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "a733d9326702489c95098df363d23fd6880b177b2a084dfbc0bca017eac0a2b0",
+      "failedTest": "stops the game on a wrong argument, a wrong answer or one call too many"
+    },
+    {
+      "name": "a negative period is accepted",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "83ebfb536b6eef4301108addc4e820b551b8e7ff8cb0635a938a94870cb5d74f",
+      "failedTest": "stops the game on a wrong argument, a wrong answer or one call too many"
+    },
+    {
+      "name": "a fraction is accepted as the period",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "757dc241d9d0526de11d378f4dbea5a1573451abe4bcc8d33616273333e8cd48",
+      "failedTest": "stops the game on a wrong argument, a wrong answer or one call too many"
+    },
+    {
+      "name": "a first block of 2 is accepted",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "5fd84145ff4c3bdbbd80337cba28a01717cd02b7bd5060aee7c697e20c69af7c",
+      "failedTest": "stops the game on a wrong argument, a wrong answer or one call too many"
+    },
+    {
+      "name": "a second block of 32 is accepted",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "359fa8829c77435d0f4f5a42fe616af2e0295f00122c746133326934ce6865c0",
+      "failedTest": "stops the game on a wrong argument, a wrong answer or one call too many"
+    },
+    {
+      "name": "a message of 3 bytes is accepted",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "24943434334317bf88af29dfc8d1ce105ff9154d3a3478d22d1829062f3e9dd9",
+      "failedTest": "stops the game on a wrong argument, a wrong answer or one call too many"
+    },
+    {
+      "name": "a list of numbers is accepted as a message",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "71a77dfc28992262c2adf8d070c5c762c4fbade0b7f2d4fdefa6b38e9a40ca72",
+      "failedTest": "stops the game on a wrong argument, a wrong answer or one call too many"
+    },
+    {
+      "name": "a tag of 32 is accepted",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "a5ff880c000eed4f80916d95915ae75fe80eddd5a553c6d9c0c1e4d96e8f03f4",
+      "failedTest": "stops the game on a wrong argument, a wrong answer or one call too many"
+    },
+    {
+      "name": "a tag of 2 bytes is accepted",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "3a06494b79490dee2cf76513acbf174bc101cf0cb7847ce4c978f93a66be2e23",
+      "failedTest": "stops the game on a wrong argument, a wrong answer or one call too many"
+    },
+    {
+      "name": "an extra field in the answer is accepted",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "4b8e249f7484817dd188c71043ee3af184cc35df90d7024a0341e051bc29c433",
+      "failedTest": "stops the game on a wrong argument, a wrong answer or one call too many"
+    },
+    {
+      "name": "every measurement uses the same random numbers",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "343ae60443ad53d19398f848d2ded03264b9d09d071a4f2179efaf7835c3b882",
+      "failedTest": "builds a new target with new keys and new measurements for every game"
+    },
+    {
+      "name": "the output register is always read with the same number",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "c2406f608ad74f46eb470525be32b60f91c0a807815c57213b3ec2e6aaf4e01d",
+      "failedTest": "builds a new target with new keys and new measurements for every game"
+    },
+    {
+      "name": "the input register is always read with the same number",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "f396eb1af6f4e87dc13a24031ebc666ba96edbc950349f0012a4e102a96fd6b4",
+      "failedTest": "builds a new target with new keys and new measurements for every game"
+    },
+    {
+      "name": "the forgery game’s info() reveals Δ",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "1ff063e83ecd02767808553cff2098909eeea607d377518896742b862252587a",
+      "failedTest": "pins the width, the limits and what info() discloses"
+    },
+    {
+      "name": "measure() returns the value of f instead of the measurement",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "3a6eb32326aae88d4560db539c7c87fbeddd4bf7ad6ad8eda4adc08de93600d0",
+      "failedTest": "builds a new target with new keys and new measurements for every game"
+    },
+    {
+      "name": "the first exercise measures the CBC-MAC function",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "d28e07c8698d6026a474a34d196f96b45c56fbf9bdc6a317e437e4b97645591a",
+      "failedTest": "builds a new target with new keys and new measurements for every game"
+    },
+    {
+      "name": "the forgery measures Even-Mansour",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "817c14d6b2fb721aa1c5b25c13594791735294bdd5d52dee7f97ceaf0eb2743b",
+      "failedTest": "builds a new target with new keys and new measurements for every game"
+    },
+    {
+      "name": "tag() answers for a neighbouring message",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "5933e3b8df21ebb57ecacaf7e250d1af1901602e4f2e8a59a804b555cca8859b",
+      "failedTest": "keeps a post-game record of what happened"
+    },
+    {
+      "name": "the asked message is not remembered",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "2b2842014d2e4666b1c3027415fb42c64f41d9c36e017ff7e903ea5dc02cc3d8",
+      "failedTest": "keeps a post-game record of what happened"
+    },
+    {
+      "name": "the record names the answer as the period",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "2d92956b5a93d11e7c834e35c26e2672803056e89c7192d25222d35fc1315149",
+      "failedTest": "keeps a post-game record of what happened"
+    },
+    {
+      "name": "the record always says the answer is the period",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "240791cfbd5274043c4b538c687c7ee340a6a490f057ee0cb7953a6fb63b5f2e",
+      "failedTest": "keeps a post-game record of what happened"
+    },
+    {
+      "name": "the success text counts the wrong inputs",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "8def9e3c073857208f00f4d8c1e1e1063c7e646a4cbf30523235add74f4d5840",
+      "failedTest": "explains every outcome in plain words"
+    },
+    {
+      "name": "zero gets the general explanation",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "7334e26e9f217b43e7ff9eb34334602be022ab58825fac52366c4e7bd792e60d",
+      "failedTest": "explains every outcome in plain words"
+    },
+    {
+      "name": "the forgery text shows the period as Δ",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "5902645725b5ebe8ed948f71ad1e53c4c7704ba79ceeaae3a2b24a69f6619231",
+      "failedTest": "explains every outcome in plain words"
+    },
+    {
+      "name": "a reused message that also fails the tag is not named as reused",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "e3c360e3d36efae64cec0f33d6c1a019537689f52aab947a305dfced8bfb92fa",
+      "failedTest": "explains every outcome in plain words"
+    },
+    {
+      "name": "a wrong period is announced as found",
+      "file": "src/challenge/simon-period.ts",
+      "artifactSha256": "a8275c30eb752dc132c8ca8ced496af192ae6ceb6738eb8b0f24bdd026e50b06",
+      "failedTest": "explains every outcome in plain words"
+    }
+  ],
+  "allKilled": true
+}

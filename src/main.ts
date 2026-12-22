@@ -18,6 +18,7 @@ import { makeTarget, TARGET_IDS, type ExploitResult, type Target, type TargetId 
 import { candidatePeriods, insert, newSystem, rank, toBits, type Gf2System } from './math/gf2';
 import { promiseReport, simonRound, verifyPeriod, type SimonRound } from './quantum/simon';
 import { amplitudeClass, amplitudeSign, bits, equationText, formatMean, plural } from './ui/format';
+import { mountSimonChallenge } from './student-challenge';
 
 /* ── tiny DOM helpers ─────────────────────────────────────────────────── */
 
@@ -915,4 +916,25 @@ async function boot(): Promise<void> {
   await rebuild();
 }
 
-void boot();
+/**
+ * The Challenge panel mounts once, after the first target is drawn, so the exhibits above it
+ * already have their final height when a link to #challenge or #share= scrolls to it.
+ */
+function mountChallenge(): void {
+  const challenge = document.getElementById('challenge');
+  if (!challenge || challenge.dataset.mounted) return;
+  challenge.dataset.mounted = 'true';
+  mountSimonChallenge(challenge);
+
+  // Earlier Challenge links in the Crypto Lab catalog used these two names.
+  const openOldLinks = (): void => {
+    if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
+    history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    challenge.scrollIntoView({ block: 'start' });
+  };
+  openOldLinks();
+  window.addEventListener('hashchange', openOldLinks);
+  if (location.hash === '#challenge') challenge.scrollIntoView({ block: 'start' });
+}
+
+void boot().finally(mountChallenge);

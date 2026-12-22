@@ -296,7 +296,11 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // named failure naming the locator.
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  // The Challenge runs Python in a sandboxed frame without storage, so the seed acts in the top frame only.
+  await page.addInitScript((t) => {
+    if (window.top !== window) return;
+    localStorage.setItem('theme', t);
+  }, theme);
   /* Not page.goto: a suite that navigates and starts asserting cannot
    * tell this lab's server from anyone else's. See e2e/identity.ts. */
   await assertThisLab(page, '.');
@@ -373,8 +377,9 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
 
   // ── Two disclosures, both shut ──────────────────────────────────────────
   // The gate this replaces opened both from script before its only scan.
-  await expect(page.locator('#app details')).toHaveCount(2);
-  await expect(page.locator('#app details[open]')).toHaveCount(0);
+  // The Challenge panel inside #app has disclosures of its own; it is driven at the end.
+  await expect(page.locator('#app details:not(#challenge *)')).toHaveCount(2);
+  await expect(page.locator('#app details[open]:not(#challenge *)')).toHaveCount(0);
 
   await settle(page);
   await expectNotBlank(page, `${theme} first paint`);
@@ -920,10 +925,10 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await scanAt('the control, partially collected — the in-progress verdict');
 
   // ── Both expert disclosures, opened through their own summaries ─────────
-  const shut = page.locator('#app details:not([open]) > summary');
+  const shut = page.locator('#app details:not([open]):not(#challenge *) > summary');
   await expect(shut).toHaveCount(2);
   for (let i = 0; i < 2; i++) await shut.first().click();
-  await expect(page.locator('#app details:not([open])')).toHaveCount(0);
+  await expect(page.locator('#app details:not([open]):not(#challenge *)')).toHaveCount(0);
   await scanAt('both expert disclosures open');
 
   // ── The measured race, a real computation over 120 attack runs ──────────
@@ -952,4 +957,18 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
 
   await page.locator('.wayfinder a').first().hover();
   await scanAt('a wayfinder link hovered');
+
+  // ── The Challenge: every folded part open, once with a finished batch and once with a
+  // run that stopped on an error ─────────────────────────────────────────────
+  await page.locator('.wayfinder a[href="#challenge"]').click();
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('Challenge result: the worked program, 10 games');
+  await page.locator('#student-code').fill('def recover(oracle) -> int:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('Challenge error: a program that raised an exception');
 }
