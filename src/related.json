@@ -1,0 +1,7 @@
+[
+  { "id": "shor", "title": "Shor" },
+  { "id": "grover", "title": "Grover" },
+  { "id": "harvest-timeline", "title": "Harvest Timeline" },
+  { "id": "mac-race", "title": "MAC Race" },
+  { "id": "aes-modes", "title": "AES Modes" }
+]

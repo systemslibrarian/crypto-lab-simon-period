@@ -1,5 +1,52 @@
 [
   {
+    "label": "Original Simon's algorithm paper",
+    "citation": "D. R. Simon. On the Power of Quantum Computation. SIAM Journal on Computing 26(5), 1474–1483, 1997.",
+    "doi": "10.1137/S0097539796298637",
+    "checkedUtc": "2026-12-23",
+    "note": "Defines the hidden-period problem and the quantum algorithm that solves it exponentially faster than any classical probabilistic algorithm; each press of Measure in this lab runs one round of it, and Shor's factoring algorithm drew on it."
+  },
+  {
+    "label": "Quantum forgeries against CBC-MAC and other modes",
+    "citation": "M. Kaplan, G. Leurent, A. Leverrier, M. Naya-Plasencia. Breaking Symmetric Cryptosystems Using Quantum Period Finding. Advances in Cryptology – CRYPTO 2016, LNCS 9815, 207–237, 2016.",
+    "doi": "10.1007/978-3-662-53008-5_8",
+    "catalogId": "ARX-1602.05973v3",
+    "checkedUtc": "2026-12-23",
+    "note": "Turns Simon's algorithm into forgeries against CBC-MAC, PMAC, GMAC, OCB and GCM for an attacker with superposition queries; the CBC-MAC period this lab recovers and the forgery in the Challenge follow it."
+  },
+  {
+    "label": "Quantum distinguisher for the 3-round Feistel cipher",
+    "citation": "H. Kuwakado, M. Morii. Quantum Distinguisher Between the 3-Round Feistel Cipher and the Random Permutation. IEEE International Symposium on Information Theory (ISIT 2010), 2682–2685, 2010.",
+    "doi": "10.1109/ISIT.2010.5513654",
+    "catalogId": "CL36939",
+    "checkedUtc": "2026-12-23",
+    "note": "The first use of Simon's algorithm in cryptanalysis: a polynomial-time quantum distinguisher for a Feistel construction that no polynomial classical algorithm can tell from a random permutation, the 3-round Feistel card under What this actually breaks."
+  },
+  {
+    "label": "Quantum slide attacks",
+    "citation": "X. Bonnetain, M. Naya-Plasencia, A. Schrottenloher. On Quantum Slide Attacks. Selected Areas in Cryptography – SAC 2019, LNCS 11959, 492–519, 2020.",
+    "doi": "10.1007/978-3-030-38471-5_20",
+    "catalogId": "EP2018-1067",
+    "checkedUtc": "2026-12-23",
+    "note": "Slide attacks on ciphers with identical rounds written as quantum period finding, the slide-attack card under What this actually breaks."
+  },
+  {
+    "label": "Simon's algorithm without superposition queries",
+    "citation": "X. Bonnetain, A. Hosoyamada, M. Naya-Plasencia, Y. Sasaki, A. Schrottenloher. Quantum Attacks Without Superposition Queries: The Offline Simon's Algorithm. Advances in Cryptology – ASIACRYPT 2019, LNCS 11921, 552–583, 2019.",
+    "doi": "10.1007/978-3-030-34578-5_20",
+    "catalogId": "EP2019-0614",
+    "checkedUtc": "2026-12-23",
+    "note": "Attacks built on Simon's algorithm that query the keyed primitive only classically, the weaker setting that the page's note on the Q2 model sets apart from the superposition access these exhibits assume."
+  },
+  {
+    "label": "Cost of quantum period finding in practice",
+    "citation": "X. Bonnetain, S. Jaques. Quantum Period Finding against Symmetric Primitives in Practice. IACR Transactions on Cryptographic Hardware and Embedded Systems 2022(1), 1–27, 2021.",
+    "doi": "10.46586/tches.v2022.i1.1-27",
+    "catalogId": "EP2020-1418",
+    "checkedUtc": "2026-12-23",
+    "note": "Complete quantum circuits for the offline Simon's algorithm and their estimated cost against Chaskey, PRINCE and Elephant: the circuit, qubit and gate cost that this lab's query counts leave out."
+  },
+  {
     "doi": "10.17487/RFC2104",
     "citation": "H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, 1997.",
     "catalogId": "CL20103",

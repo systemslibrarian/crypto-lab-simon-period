@@ -116,14 +116,6 @@ npm run dev
 
 The same spec gates the counters, the failure paths and the page's state discipline. The query tally must split exactly into the equations that raised the rank and the ones that taught nothing, at every stage of a run and not only at the end; the rank must agree across all four surfaces that report it, including the rank meter's screen-reader label; the candidate count must be the `2^(n−rank) − 1` the rank forces rather than a separately tracked number; and the grids' own notes must count the cells actually painted. A candidate `f` refuses must be reported as rejected and named, with nothing claimed recovered while it stands. No verdict may outlive its input: taking a new secret or changing target must retire the verdict, the exploit panel, the equation log and both grids rather than leave a stale one standing, and no control may be left silently dead by a completed run. A break verdict must state the model it holds in — `Broken in the Q2 model only` — and the keyless target's verdict must not. The race is gated on being measured rather than plotted: against the control, whose permutation never collides, the classical mean must equal the domain size exactly (16, 32, 64), and a target switch landing mid-race must neither retarget nor relabel the run already under way.
 
-## Related Demos
-
-- [crypto-lab-shor](https://systemslibrarian.github.io/crypto-lab-shor/) — the algorithm Simon's inspired, with the same period-finding shape moved to modular arithmetic.
-- [crypto-lab-grover](https://systemslibrarian.github.io/crypto-lab-grover/) — the *other* quantum threat, and the one "double the key length" actually answers.
-- [crypto-lab-harvest-timeline](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/) — what these results mean on a deployment calendar.
-- [crypto-lab-mac-race](https://systemslibrarian.github.io/crypto-lab-mac-race/) — the MACs this attack forges, running classically.
-- [crypto-lab-aes-modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) — the modes whose XOR-offset structure is what Simon's algorithm grips.
-
 ## Build & Verify
 
 ```bash
@@ -175,9 +167,29 @@ Everything runs on the main thread with no backend. The statevector holds 2^(n+m
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original Simon's algorithm paper.** D. R. Simon. On the Power of Quantum Computation. SIAM Journal on Computing 26(5), 1474–1483, 1997. [doi:10.1137/S0097539796298637](https://doi.org/10.1137/S0097539796298637). Defines the hidden-period problem and the quantum algorithm that solves it exponentially faster than any classical probabilistic algorithm; each press of Measure in this lab runs one round of it, and Shor's factoring algorithm drew on it.
+- **Quantum forgeries against CBC-MAC and other modes.** M. Kaplan, G. Leurent, A. Leverrier, M. Naya-Plasencia. Breaking Symmetric Cryptosystems Using Quantum Period Finding. Advances in Cryptology – CRYPTO 2016, LNCS 9815, 207–237, 2016. [doi:10.1007/978-3-662-53008-5_8](https://doi.org/10.1007/978-3-662-53008-5_8). Turns Simon's algorithm into forgeries against CBC-MAC, PMAC, GMAC, OCB and GCM for an attacker with superposition queries; the CBC-MAC period this lab recovers and the forgery in the Challenge follow it.
+- **Quantum distinguisher for the 3-round Feistel cipher.** H. Kuwakado, M. Morii. Quantum Distinguisher Between the 3-Round Feistel Cipher and the Random Permutation. IEEE International Symposium on Information Theory (ISIT 2010), 2682–2685, 2010. [doi:10.1109/ISIT.2010.5513654](https://doi.org/10.1109/ISIT.2010.5513654). The first use of Simon's algorithm in cryptanalysis: a polynomial-time quantum distinguisher for a Feistel construction that no polynomial classical algorithm can tell from a random permutation, the 3-round Feistel card under What this actually breaks.
+- **Quantum slide attacks.** X. Bonnetain, M. Naya-Plasencia, A. Schrottenloher. On Quantum Slide Attacks. Selected Areas in Cryptography – SAC 2019, LNCS 11959, 492–519, 2020. [doi:10.1007/978-3-030-38471-5_20](https://doi.org/10.1007/978-3-030-38471-5_20). Slide attacks on ciphers with identical rounds written as quantum period finding, the slide-attack card under What this actually breaks.
+- **Simon's algorithm without superposition queries.** X. Bonnetain, A. Hosoyamada, M. Naya-Plasencia, Y. Sasaki, A. Schrottenloher. Quantum Attacks Without Superposition Queries: The Offline Simon's Algorithm. Advances in Cryptology – ASIACRYPT 2019, LNCS 11921, 552–583, 2019. [doi:10.1007/978-3-030-34578-5_20](https://doi.org/10.1007/978-3-030-34578-5_20). Attacks built on Simon's algorithm that query the keyed primitive only classically, the weaker setting that the page's note on the Q2 model sets apart from the superposition access these exhibits assume.
+- **Cost of quantum period finding in practice.** X. Bonnetain, S. Jaques. Quantum Period Finding against Symmetric Primitives in Practice. IACR Transactions on Cryptographic Hardware and Embedded Systems 2022(1), 1–27, 2021. [doi:10.46586/tches.v2022.i1.1-27](https://doi.org/10.46586/tches.v2022.i1.1-27). Complete quantum circuits for the offline Simon's algorithm and their estimated cost against Chaskey, PRINCE and Elephant: the circuit, qubit and gate cost that this lab's query counts leave out.
 - **HMAC construction reference.** H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, 1997. [doi:10.17487/RFC2104](https://doi.org/10.17487/RFC2104). The keyed-hash authentication construction for the separate control context.
 - **TLS 1.3 application context.** E. Rescorla. The Transport Layer Security (TLS) Protocol Version 1.3. RFC 9846, RFC Editor, 2026. [doi:10.17487/RFC9846](https://doi.org/10.17487/RFC9846). The protocol specification for the separately discussed TLS application context.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Shor](https://systemslibrarian.github.io/crypto-lab-shor/)
+- [Grover](https://systemslibrarian.github.io/crypto-lab-grover/)
+- [Harvest Timeline](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/)
+- [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/)
+- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

@@ -40,6 +40,100 @@
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9846",
       "sourceSectionsConsulted": "4.2.2",
       "catalogIdentityStatus": "verified"
+    },
+    {
+      "doi": "10.1137/S0097539796298637",
+      "title": "On the Power of Quantum Computation",
+      "authors": [
+        "Daniel R. Simon"
+      ],
+      "year": 1997,
+      "venue": "SIAM Journal on Computing",
+      "pages": "1474-1483",
+      "citation": "D. R. Simon. On the Power of Quantum Computation. SIAM Journal on Computing 26(5), 1474–1483, 1997.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1137/S0097539796298637"
+    },
+    {
+      "doi": "10.1007/978-3-662-53008-5_8",
+      "title": "Breaking Symmetric Cryptosystems Using Quantum Period Finding",
+      "authors": [
+        "Marc Kaplan",
+        "Gaëtan Leurent",
+        "Anthony Leverrier",
+        "María Naya-Plasencia"
+      ],
+      "year": 2016,
+      "venue": "Advances in Cryptology – CRYPTO 2016 (Lecture Notes in Computer Science 9815)",
+      "pages": "207-237",
+      "catalogId": "ARX-1602.05973v3",
+      "citation": "M. Kaplan, G. Leurent, A. Leverrier, M. Naya-Plasencia. Breaking Symmetric Cryptosystems Using Quantum Period Finding. Advances in Cryptology – CRYPTO 2016, LNCS 9815, 207–237, 2016.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-53008-5_8"
+    },
+    {
+      "doi": "10.1109/ISIT.2010.5513654",
+      "title": "Quantum distinguisher between the 3-round Feistel cipher and the random permutation",
+      "authors": [
+        "Hidenori Kuwakado",
+        "Masakatu Morii"
+      ],
+      "year": 2010,
+      "venue": "IEEE International Symposium on Information Theory (ISIT)",
+      "pages": "2682-2685",
+      "catalogId": "CL36939",
+      "citation": "H. Kuwakado, M. Morii. Quantum Distinguisher Between the 3-Round Feistel Cipher and the Random Permutation. IEEE International Symposium on Information Theory (ISIT 2010), 2682–2685, 2010.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/ISIT.2010.5513654"
+    },
+    {
+      "doi": "10.1007/978-3-030-38471-5_20",
+      "title": "On Quantum Slide Attacks",
+      "authors": [
+        "Xavier Bonnetain",
+        "María Naya-Plasencia",
+        "André Schrottenloher"
+      ],
+      "year": 2020,
+      "venue": "Selected Areas in Cryptography – SAC 2019 (Lecture Notes in Computer Science 11959)",
+      "pages": "492-519",
+      "catalogId": "EP2018-1067",
+      "citation": "X. Bonnetain, M. Naya-Plasencia, A. Schrottenloher. On Quantum Slide Attacks. Selected Areas in Cryptography – SAC 2019, LNCS 11959, 492–519, 2020.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-38471-5_20"
+    },
+    {
+      "doi": "10.1007/978-3-030-34578-5_20",
+      "title": "Quantum Attacks Without Superposition Queries: The Offline Simon’s Algorithm",
+      "authors": [
+        "Xavier Bonnetain",
+        "Akinori Hosoyamada",
+        "María Naya-Plasencia",
+        "Yu Sasaki",
+        "André Schrottenloher"
+      ],
+      "year": 2019,
+      "venue": "Advances in Cryptology – ASIACRYPT 2019 (Lecture Notes in Computer Science 11921)",
+      "pages": "552-583",
+      "catalogId": "EP2019-0614",
+      "citation": "X. Bonnetain, A. Hosoyamada, M. Naya-Plasencia, Y. Sasaki, A. Schrottenloher. Quantum Attacks Without Superposition Queries: The Offline Simon's Algorithm. Advances in Cryptology – ASIACRYPT 2019, LNCS 11921, 552–583, 2019.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-34578-5_20"
+    },
+    {
+      "doi": "10.46586/tches.v2022.i1.1-27",
+      "title": "Quantum Period Finding against Symmetric Primitives in Practice",
+      "authors": [
+        "Xavier Bonnetain",
+        "Samuel Jaques"
+      ],
+      "year": 2021,
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
+      "pages": "1-27",
+      "catalogId": "EP2020-1418",
+      "citation": "X. Bonnetain, S. Jaques. Quantum Period Finding against Symmetric Primitives in Practice. IACR Transactions on Cryptographic Hardware and Embedded Systems 2022(1), 1–27, 2021.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2022.i1.1-27"
     }
   ]
 }
