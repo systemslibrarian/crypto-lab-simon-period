@@ -157,12 +157,6 @@ Beyond the KATs, the suite pins the claims the page makes on screen: that the or
 
 Everything runs on the main thread with no backend. The statevector holds 2^(n+m) doubles — 4,096 at the largest setting — and one Simon round is `n` Hadamard sweeps, one oracle permutation and two marginals, all of it microseconds. The heaviest action on the page is the query race: 240 complete attacks over 120 freshly built targets — one target per trial, each from a SHA-256-seeded Fisher-Yates shuffle, attacked once classically and once quantumly, on the order of a second. The cost of the simulation doubles with every qubit added, which is the honest reason the demo stops at six.
 
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -193,3 +187,9 @@ The research papers and specifications behind this lab: where each construction 
 <!-- END GENERATED RELATED DEMOS -->
 
 The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

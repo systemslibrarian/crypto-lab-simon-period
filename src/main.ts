@@ -937,4 +937,35 @@ function mountChallenge(): void {
   if (location.hash === '#challenge') challenge.scrollIntoView({ block: 'start' });
 }
 
+/**
+ * The exhibit strip underlines the cell of the exhibit being read: the last exhibit whose top
+ * has scrolled up to a line just under the sticky top bar, or the first exhibit before that.
+ */
+function followExhibitStrip(): void {
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip a.exhibit-strip-item'));
+  const targets = links.map((link) => document.getElementById(link.hash.slice(1)));
+  let queued = false;
+  const update = (): void => {
+    queued = false;
+    const line = (document.querySelector('.cl-topbar')?.getBoundingClientRect().bottom ?? 0) + 32;
+    let current = 0;
+    targets.forEach((target, i) => {
+      if (target && target.getBoundingClientRect().top <= line) current = i;
+    });
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  const queue = (): void => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  update();
+}
+
+followExhibitStrip();
 void boot().finally(mountChallenge);

@@ -955,12 +955,12 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await page.locator('a.btn-primary').hover();
   await scanAt('the hero primary button hovered');
 
-  await page.locator('.wayfinder a').first().hover();
-  await scanAt('a wayfinder link hovered');
+  await page.locator('.exhibit-strip a.exhibit-strip-item').first().hover();
+  await scanAt('an exhibit strip cell hovered');
 
   // ── The Challenge: every folded part open, once with a finished batch and once with a
   // run that stopped on an error ─────────────────────────────────────────────
-  await page.locator('.wayfinder a[href="#challenge"]').click();
+  await page.locator('.exhibit-strip a[href="#challenge"]').click();
   for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
   await page.locator('#student-load-worked').click();
   await page.locator('#student-run').click();

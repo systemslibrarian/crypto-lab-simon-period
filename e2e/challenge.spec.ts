@@ -90,11 +90,15 @@ test.describe('This lab: the controls, the forgery rules and the page around the
     await expect(reference).toContainText('recover returns the period as one whole number (int)');
     await expect(reference).not.toContainText('recover returns bytes');
     await expect(reference).not.toContainText('byte format on the card');
-    await expect(page.locator('.wayfinder a').last()).toHaveText('7 Challenge');
-    await expect(page.locator('.wayfinder a').last()).toHaveAttribute('href', '#challenge');
-    // Inside main, after the last exhibit and before the footer.
-    await expect(page.locator('main#app > section').last()).toHaveId('challenge');
-    await expect(page.locator('#challenge + footer.scripture-footer')).toHaveCount(1);
+    // The exhibit strip ends with the Challenge, numbered after every exhibit and named by its title alone.
+    const lastCell = page.locator('.exhibit-strip a.exhibit-strip-item').last();
+    await expect(lastCell).toHaveText('08 Challenge');
+    await expect(lastCell).toHaveAccessibleName('Challenge');
+    await expect(lastCell).toHaveAttribute('href', '#challenge');
+    // The last thing inside main, after the last exhibit; Further reading, Related demos and
+    // the scripture footer follow main, in that order.
+    await expect(page.locator('main#app > :last-child')).toHaveId('challenge');
+    await expect(page.locator('main#app + #further-reading + nav.related-demos + footer.scripture-footer')).toHaveCount(1);
   });
 });
 
